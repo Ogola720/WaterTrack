@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottled Water Stock Management</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚰 Bottled Water Management System</h1>
+            <div class="header-actions">
+                <button onclick="window.location.href='landing.html'" class="btn btn-secondary">🏠 Landing</button>
+                <button id="exportBtn" class="btn btn-secondary">�  Export Data</button>
+                <button id="reportsBtn" class="btn btn-secondary">📈 Reports</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Sales Entry Section -->
+            <section class="card">
+                <h2>💧 Record Sale</h2>
+                <form id="salesForm">
+                    <div class="form-group">
+                        <label for="bottleSize">Bottle Size:</label>
+                        <select id="bottleSize" required>
+                            <option value="">Select Size</option>
+                            <option value="300ml">300ml</option>
+                            <option value="500ml">500ml</option>
+                            <option value="1L">1L</option>
+                            <option value="5L">5L</option>
+                            <option value="10L">10L</option>
+                            <option value="19L">19L</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity Sold:</label>
+                        <input type="number" id="quantity" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Record Sale</button>
+                    <button type="button" id="undoBtn" class="btn btn-warning">↶ Undo Last Sale</button>
+                </form>
+            </section>
+
+            <!-- Stock Overview -->
+            <section class="card">
+                <h2>📦 Current Stock</h2>
+                <div id="stockGrid" class="stock-grid"></div>
+                <button id="addStockBtn" class="btn btn-secondary">➕ Add Stock</button>
+            </section>
+
+            <!-- Analytics Dashboard -->
+            <section class="card">
+                <h2>📊 Sales Analytics</h2>
+                <div class="chart-controls">
+                    <select id="chartType">
+                        <option value="bar">Bar Chart</option>
+                        <option value="line">Line Chart</option>
+                        <option value="pie">Pie Chart</option>
+                    </select>
+                    <select id="timeRange">
+                        <option value="daily">Today</option>
+                        <option value="weekly">This Week</option>
+                        <option value="monthly">This Month</option>
+                        <option value="yearly">This Year</option>
+                    </select>
+                </div>
+                <canvas id="salesChart"></canvas>
+            </section>
+
+            <!-- Recent Sales -->
+            <section class="card">
+                <h2>🕒 Recent Sales</h2>
+                <div id="recentSales"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="addStockModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add Stock</h3>
+            <form id="addStockForm">
+                <div class="form-group">
+                    <label for="stockBottleSize">Bottle Size:</label>
+                    <select id="stockBottleSize" required>
+                        <option value="300ml">300ml</option>
+                        <option value="500ml">500ml</option>
+                        <option value="1L">1L</option>
+                        <option value="5L">5L</option>
+                        <option value="10L">10L</option>
+                        <option value="19L">19L</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="stockQuantity">Quantity to Add:</label>
+                    <input type="number" id="stockQuantity" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Stock</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Export Data</h3>
+            <div class="export-options">
+                <button class="btn btn-primary" onclick="exportData('excel')">📊 Export to Excel</button>
+                <button class="btn btn-primary" onclick="exportData('csv')">📄 Export to CSV</button>
+                <button class="btn btn-primary" onclick="exportData('pdf')">📋 Export to PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

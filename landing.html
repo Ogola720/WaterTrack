@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Track - Precision in Every Drop</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="landing-styles.css">
+</head>
+<body>
+    <div class="landing-container">
+        <!-- Interactive Background -->
+        <div class="water-background">
+            <div class="water-drop" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="water-drop" style="left: 20%; animation-delay: 0.5s;"></div>
+            <div class="water-drop" style="left: 30%; animation-delay: 1s;"></div>
+            <div class="water-drop" style="left: 40%; animation-delay: 1.5s;"></div>
+            <div class="water-drop" style="left: 50%; animation-delay: 2s;"></div>
+            <div class="water-drop" style="left: 60%; animation-delay: 2.5s;"></div>
+            <div class="water-drop" style="left: 70%; animation-delay: 3s;"></div>
+            <div class="water-drop" style="left: 80%; animation-delay: 3.5s;"></div>
+            <div class="water-drop" style="left: 90%; animation-delay: 4s;"></div>
+            
+            <!-- Floating bubbles -->
+            <div class="bubble" style="left: 15%; animation-delay: 0s;"></div>
+            <div class="bubble" style="left: 35%; animation-delay: 1s;"></div>
+            <div class="bubble" style="left: 55%; animation-delay: 2s;"></div>
+            <div class="bubble" style="left: 75%; animation-delay: 3s;"></div>
+            <div class="bubble" style="left: 85%; animation-delay: 4s;"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="landing-content">
+            <div class="logo-section">
+                <div class="main-water-drop">
+                    <div class="drop-shine"></div>
+                </div>
+                <h1 class="brand-title">WATER TRACK</h1>
+                <p class="brand-subtitle">PRECISION IN EVERY DROP</p>
+            </div>
+
+            <div class="features-preview">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Sales Analytics</h3>
+                    <p>Track and analyze your bottled water sales with interactive charts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Inventory Management</h3>
+                    <p>Monitor stock levels with real-time alerts and easy replenishment</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Smart Reports</h3>
+                    <p>Generate comprehensive reports and export data in multiple formats</p>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <button class="cta-button" onclick="enterApp()">
+                    <span>Start Managing</span>
+                    <div class="button-ripple"></div>
+                </button>
+                <p class="cta-subtitle">No registration required • Works offline • Secure local storage</p>
+            </div>
+        </div>
+
+        <!-- Wave Animation -->
+        <div class="wave-container">
+            <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"></path>
+            </svg>
+            <svg class="wave wave2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,80 C300,20 900,140 1200,80 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.05)"></path>
+            </svg>
+        </div>
+    </div>
+
+    <script src="landing-script.js"></script>
+</body>
+</html>
